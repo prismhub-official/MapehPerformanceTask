@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xian Carl Lopez | Mapeh Performance</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff6ec4, #7873f5);
+    color: white;
+    text-align: center;
+    transition: background 0.8s ease;
+    padding: 40px 20px;
+  }
+  h1 {
+    font-size: 2.3em;
+    margin-bottom: 5px;
+    animation: fadeDown 0.8s ease;
+  }
+  .wave {
+    display: inline-block;
+    animation: wave 1.8s infinite;
+    transform-origin: 70% 70%;
+  }
+  @keyframes wave {
+    0%, 60%, 100% { transform: rotate(0deg); }
+    10% { transform: rotate(14deg); }
+    20% { transform: rotate(-8deg); }
+    30% { transform: rotate(14deg); }
+    40% { transform: rotate(-4deg); }
+    50% { transform: rotate(10deg); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .subtitle {
+    opacity: 0.9;
+    margin-bottom: 10px;
+    max-width: 320px;
+  }
+  .cards {
+    display: flex;
+    gap: 15px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 400px;
+  }
+  .card {
+    background: rgba(255,255,255,0.15);
+    border-radius: 15px;
+    padding: 15px 20px;
+    min-width: 100px;
+    cursor: pointer;
+    transition: transform 0.25s ease, background 0.25s ease;
+    border: 2px solid transparent;
+  }
+  .card:hover {
+    transform: translateY(-5px) scale(1.05);
+    background: rgba(255,255,255,0.25);
+  }
+  .card.active {
+    border-color: white;
+    background: rgba(255,255,255,0.3);
+  }
+  .card span {
+    font-size: 2em;
+    display: block;
+  }
+  #cardDetail {
+    min-height: 22px;
+    max-width: 320px;
+    margin: 0 0 10px 0;
+    font-size: 0.95em;
+    opacity: 0.95;
+  }
+  .addPanel {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    max-width: 320px;
+    width: 100%;
+    margin-bottom: 15px;
+    animation: fadeDown 0.3s ease;
+  }
+  .addPanel.show {
+    display: flex;
+  }
+  .addRow {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+  }
+  .addRow input {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 20px;
+    border: none;
+    outline: none;
+    font-size: 0.95em;
+  }
+  .addRow button {
+    padding: 10px 18px;
+    margin: 0;
+  }
+  .itemList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  .itemTag {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 0.85em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .itemTag .itemText {
+    cursor: pointer;
+  }
+  .itemTag.selected {
+    background: rgba(255,255,255,0.4);
+    border-color: white;
+    font-weight: bold;
+  }
+  .itemTag .remove {
+    cursor: pointer;
+    opacity: 0.7;
+    font-weight: bold;
+  }
+  .itemTag .remove:hover {
+    opacity: 1;
+  }
+  .buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  button {
+    padding: 12px 24px;
+    font-size: 1em;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #7873f5;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+  }
+  button:active {
+    transform: translateY(0);
+  }
+  #fact {
+    margin-top: 18px;
+    font-style: italic;
+    min-height: 20px;
+    max-width: 320px;
+  }
+  footer {
+    margin-top: 40px;
+    font-size: 0.8em;
+    opacity: 0.8;
+  }
+</style>
+</head>
+<body>
+
+  <h1>Hi, I'm Xian Carl Lopez <span class="wave">👋</span></h1>
+  <p class="subtitle">Welcome to my Mapeh Performance website</p>
+
+  <div class="cards">
+    <div class="card" data-category="gaming" data-detail="I enjoy playing story-driven and strategy games in my free time.">
+      <span>🎮</span>Gaming
+    </div>
+    <div class="card" data-category="music" data-detail="I like listening to a mix of OPM and pop music while relaxing.">
+      <span>🎵</span>Music
+    </div>
+    <div class="card" data-category="sports" data-detail="I'm into basketball and badminton — good for staying active!">
+      <span>⚽</span>Sports
+    </div>
+  </div>
+
+  <p id="cardDetail">Tap a card to add your own favorites!</p>
+
+  <div class="addPanel" id="addPanel">
+    <div class="addRow">
+      <input type="text" id="itemInput" placeholder="Type something to add...">
+      <button onclick="addItem()">Add</button>
+    </div>
+    <div class="itemList" id="itemList"></div>
+  </div>
+
+  <div class="buttons">
+    <button onclick="changeVibe()">Change Vibe</button>
+    <button onclick="showFact()">Random Fact</button>
+  </div>
+  <p id="fact">Coding is easier than it looks!</p>
+
+  <footer>Made by Xian Carl Lopez • Mapeh Project 2026</footer>
+
+<script>
+  const gradients = [
+    "linear-gradient(135deg, #ff6ec4, #7873f5)",
+    "linear-gradient(135deg, #43cea2, #185a9d)",
+    "linear-gradient(135deg, #f7971e, #ffd200)",
+    "linear-gradient(135deg, #ee0979, #ff6a00)",
+    "linear-gradient(135deg, #00c6ff, #0072ff)",
+    "linear-gradient(135deg, #7f00ff, #e100ff)"
+  ];
+  let gradientIndex = 0;
+
+  function changeVibe() {
+    gradientIndex = (gradientIndex + 1) % gradients.length;
+    document.body.style.background = gradients[gradientIndex];
+  }
+
+  const facts = [
+    "Coding is easier than it looks!",
+    "MAPEH stands for Music, Arts, PE, and Health.",
+    "Regular exercise improves focus and memory.",
+    "Music can lower stress and boost mood.",
+    "Small daily habits build big results over time.",
+    "Teamwork in sports builds real-life communication skills."
+  ];
+
+  function showFact() {
+    const factEl = document.getElementById("fact");
+    let newFact;
+    do {
+      newFact = facts[Math.floor(Math.random() * facts.length)];
+    } while (newFact === factEl.textContent && facts.length > 1);
+    factEl.style.opacity = 0;
+    setTimeout(() => {
+      factEl.textContent = newFact;
+      factEl.style.transition = "opacity 0.3s ease";
+      factEl.style.opacity = 1;
+    }, 200);
+  }
+
+  const cardDetail = document.getElementById("cardDetail");
+  const addPanel = document.getElementById("addPanel");
+  const itemInput = document.getElementById("itemInput");
+  const itemList = document.getElementById("itemList");
+
+  // Each category keeps its own list of items, saved in memory while the page is open
+  const categoryItems = {
+    gaming: ["Story games", "Strategy games"],
+    music: ["OPM", "Pop"],
+    sports: ["Basketball", "Badminton"]
+  };
+
+  let currentCategory = null;
+
+  // Preset theme colors — sports, music genres, and gaming genres each get their own vibe
+  const themeMap = {
+    // Sports
+    basketball: "linear-gradient(135deg, #ff9a00, #ff3d00)",
+    badminton: "linear-gradient(135deg, #56ab2f, #a8e063)",
+    volleyball: "linear-gradient(135deg, #f2994a, #f2c94c)",
+    soccer: "linear-gradient(135deg, #11998e, #38ef7d)",
+    football: "linear-gradient(135deg, #11998e, #38ef7d)",
+    swimming: "linear-gradient(135deg, #00c6ff, #0072ff)",
+    boxing: "linear-gradient(135deg, #232526, #e53935)",
+    tennis: "linear-gradient(135deg, #a8ff78, #78ffd6)",
+    baseball: "linear-gradient(135deg, #e52d27, #b31217)",
+    running: "linear-gradient(135deg, #f7971e, #ffd200)",
+
+    // Music genres
+    opm: "linear-gradient(135deg, #ff512f, #dd2476)",
+    pop: "linear-gradient(135deg, #ff6ec4, #7873f5)",
+    rock: "linear-gradient(135deg, #232526, #414345)",
+    "hip hop": "linear-gradient(135deg, #ffd700, #ff8008)",
+    hiphop: "linear-gradient(135deg, #ffd700, #ff8008)",
+    rnb: "linear-gradient(135deg, #654ea3, #eaafc8)",
+    jazz: "linear-gradient(135deg, #603813, #b29f94)",
+    classical: "linear-gradient(135deg, #bdc3c7, #2c3e50)",
+    edm: "linear-gradient(135deg, #00f2fe, #4facfe)",
+    "k-pop": "linear-gradient(135deg, #ff9a9e, #fecfef)",
+    kpop: "linear-gradient(135deg, #ff9a9e, #fecfef)",
+    ballad: "linear-gradient(135deg, #667eea, #764ba2)",
+    reggae: "linear-gradient(135deg, #56ab2f, #a8e063)",
+
+    // Gaming genres
+    "story games": "linear-gradient(135deg, #360033, #0b8793)",
+    "strategy games": "linear-gradient(135deg, #1e3c72, #2a5298)",
+    rpg: "linear-gradient(135deg, #360033, #0b8793)",
+    fps: "linear-gradient(135deg, #232526, #ff416c)",
+    horror: "linear-gradient(135deg, #0f0c29, #302b63)",
+    racing: "linear-gradient(135deg, #f12711, #f5af19)",
+    puzzle: "linear-gradient(135deg, #43cea2, #185a9d)"
+  };
+
+  // Generates a consistent gradient for anything not in the preset list
+  function themeFromText(text) {
+    let hash = 0;
+    for (let i = 0; i < text.length; i++) {
+      hash = text.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    const h1 = Math.abs(hash) % 360;
+    const h2 = (h1 + 60) % 360;
+    return `linear-gradient(135deg, hsl(${h1},70%,55%), hsl(${h2},70%,45%))`;
+  }
+
+  function applyTheme(text) {
+    const key = text.trim().toLowerCase();
+    const theme = themeMap[key] || themeFromText(key);
+    document.body.style.background = theme;
+  }
+
+  function renderItems() {
+    itemList.innerHTML = "";
+    categoryItems[currentCategory].forEach((item, index) => {
+      const tag = document.createElement("div");
+      tag.className = "itemTag";
+      tag.innerHTML = `<span class="itemText" data-index="${index}">${item}</span><span class="remove" data-index="${index}">✕</span>`;
+      itemList.appendChild(tag);
+    });
+    itemList.querySelectorAll(".remove").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const i = parseInt(e.target.dataset.index);
+        categoryItems[currentCategory].splice(i, 1);
+        renderItems();
+      });
+    });
+    itemList.querySelectorAll(".itemText").forEach(span => {
+      span.addEventListener("click", (e) => {
+        itemList.querySelectorAll(".itemTag").forEach(t => t.classList.remove("selected"));
+        e.target.closest(".itemTag").classList.add("selected");
+        applyTheme(e.target.textContent);
+      });
+    });
+  }
+
+  function addItem() {
+    const value = itemInput.value.trim();
+    if (!value || !currentCategory) return;
+    categoryItems[currentCategory].push(value);
+    itemInput.value = "";
+    renderItems();
+  }
+
+  itemInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") addItem();
+  });
+
+  document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("click", () => {
+      document.querySelectorAll(".card").forEach(c => c.classList.remove("active"));
+      card.classList.add("active");
+      cardDetail.textContent = card.dataset.detail;
+
+      currentCategory = card.dataset.category;
+      addPanel.classList.add("show");
+      itemInput.placeholder = `Add your own ${card.textContent.trim().toLowerCase()}...`;
+      renderItems();
+    });
+  });
+</script>
+
+</body>
+</html>
